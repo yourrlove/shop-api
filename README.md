@@ -1,198 +1,106 @@
-<!-- PROJECT LOGO -->
-<br />
-<div align="center">
-  <a href="https://github.com/github_username/repo_name">
-    <img src="images/logo.png" alt="Logo" width="80" height="80">
-  </a>
+# shop-api
 
-<h3 align="center">SHOP_API</h3>
+Node.js/Express REST API for an e-commerce website: product catalog, carts, orders,
+discounts, payments, uploads and admin endpoints.
 
-  <p align="center">
-    This is an e-commerce website API
-    <br />
-    <a href="https://github.com/github_username/repo_name"><strong>Explore the docs »</strong></a>
-    <br />
-    <br />
-    <a href="https://github.com/github_username/repo_name">View Demo</a>
-    ·
-    <a href="https://github.com/github_username/repo_name/issues">Report Bug</a>
-    ·
-    <a href="https://github.com/github_username/repo_name/issues">Request Feature</a>
-  </p>
-</div>
+## Features
 
-<!-- TABLE OF CONTENTS -->
-<details>
-  <summary>Table of Contents</summary>
-  <ol>
-    <li>
-      <a href="#about-the-project">About The Project</a>
-      <ul>
-        <li><a href="#built-with">Built With</a></li>
-      </ul>
-    </li>
-    <li>
-      <a href="#getting-started">Getting Started</a>
-      <ul>
-        <li><a href="#prerequisites">Prerequisites</a></li>
-        <li><a href="#installation">Installation</a></li>
-      </ul>
-    </li>
-    <li><a href="#contact">Contact</a></li>
-    <li><a href="#acknowledgments">Acknowledgments</a></li>
-  </ol>
-</details>
+- **Catalog** — products, SKUs, brands, catalogues (categories) and tags
+- **Shopping** — carts and cart items, delivery information, orders
+- **Discounts** — discount codes with associations to products/categories
+- **Payments** — PayOS integration (`@payos/node`)
+- **Uploads** — Multer + Cloudinary image uploads
+- **Auth & roles** — JWT, bcrypt, cookie parsing; users, roles and permissions
+- **API docs** — Swagger UI for the admin and web APIs
+- **Docker** — `Dockerfile` and `docker-compose.yml` for running the API
 
-<!-- ABOUT THE PROJECT -->
-## About The Project
+## Tech stack
 
-[![Product Name Screen Shot][product-screenshot]](https://example.com)
+Node.js · Express 4 · MySQL via Sequelize (`sequelize-cli` migrations) ·
+MongoDB via Mongoose · PayOS · Cloudinary · Swagger (`swagger-jsdoc`,
+`swagger-ui-express`) · Docker
 
-A NodeJS/ExpressJS REST API for handling requests from the ecommerce website. 
+## Getting started
 
-<p align="right">(<a href="#readme-top">back to top</a>)</p>
-
-
-### Built With
-* ![JavaScript](https://img.shields.io/badge/javascript-%23323330.svg?style=for-the-badge&logo=javascript&logoColor=%23F7DF1E)
-* [![Express][Express.js]][Express-url]
-* ![MongoDB](https://img.shields.io/badge/MongoDB-%234ea94b.svg?style=for-the-badge&logo=mongodb&logoColor=white)
-* ![MySQL](https://img.shields.io/badge/mysql-4479A1.svg?style=for-the-badge&logo=mysql&logoColor=white)
-
-<p align="right">(<a href="#readme-top">back to top</a>)</p>
-
-
-### Prerequisites
-
-This is an example of how to list things you need to use the software and how to install them.
-* npm
-  ```sh
-  npm install npm@latest -g
-  ```
-
-### Installation
-
-<!-- 1. Get a free API Key at [https://example.com](https://example.com) -->
-#### If you don't have Docker installed
-##### Prerequisites
-1. Please install and set up MYSQL and MONGODB server on your computer.
-2. LOGIN to the SQL by root account
-   ```sh
-   mysql -u root -p
-   ```
-3. CREATE a new database
-   ```sh
-   CREATE DATABASE shopdb;
-   ```
-4. CREATE a new user
-    ```sh
-    CREATE USER 'admin'@'localhost' IDENTIFIED BY 'letmein';
-    ```
-5. GRANT Permissions
-   ```sh
-   GRANT ALL PRIVILEGES ON shopdb.* TO 'admin'@'localhost';
-    ```
-6. Flus privileges
-   ```sh
-   FLUSH PRIVILEGES;
-   ```
-##### Set up project
-1. Clone the repo
-   ```sh
-   git clone https://github.com/github_username/repo_name.git
-   ```
-2. Install NPM packages
-   ```sh
-   npm install
-   ```
-3. Create .env file
-   ```sh
-    Create and Copy enviroment variables from .env.sample to .env file
-   ```
-4. Run the following command
-   ```sh
-   npm run start:dev
-   ```
-####  IF you have Docker installed
-1. Build & Run docker container
-    ```sh
-    docker compose up -d --build
-    ```
-
-<!-- 4. Enter your API in `config.js`
-   ```js
-   const API_KEY = 'ENTER YOUR API';
-   ``` -->
-
-<p align="right">(<a href="#readme-top">back to top</a>)</p>
-
-
-
-<!-- CONTACT -->
-## Contact
-
-Nguyen Lam Nhat Anh - nhatanhvt2708@gmail.com
-
-Project Link: [https://github.com/github_username/repo_name](https://github.com/github_username/repo_name)
-
-<p align="right">(<a href="#readme-top">back to top</a>)</p>
-
-
-
-<!-- ACKNOWLEDGMENTS -->
-## Acknowledgments
-
-* []()
-* []()
-* []()
-
-<p align="right">(<a href="#readme-top">back to top</a>)</p>
-
-## ❔ **How to push**
-
-- Role commit
-  `{type}: {subject}`
-  - type: build | chore | ci | docs | feat | fix | perf | refactor | revert | style | test
-  - subject: 'Write a short, imperative tense description of the change'
-- Automatic: check lint and format pre-commit
-
-- Example:
+### Option 1 — Docker
 
 ```bash
-git commit -m "{type}: {subject}"
+docker compose up -d --build
 ```
 
-Description
-|**Types**| **Description** |
-|:---| :--- |
-|feat| A new feature|
-|fix| A bug fix|
-|docs| Documentation only changes|
-|style| Changes that do not affect the meaning of the code (white-space, formatting, missing semi-colons, etc) |
-|refactor| A code change that neither fixes a bug nor adds a feature |
-|perf| A code change that improves performance |
-|test| Adding missing tests or correcting existing tests |
-|build| Changes that affect the build system or external dependencies (example scopes: gulp, broccoli, npm) |
-|ci| 'Changes to our CI configuration files and scripts (example scopes: Travis, Circle, BrowserStack, SauceLabs) |
-|chore| Other changes that don't modify src or test files |
-|revert| Reverts a previous commit |
+### Option 2 — Local
 
-<!-- MARKDOWN LINKS & IMAGES -->
-<!-- https://www.markdownguide.org/basic-syntax/#reference-style-links -->
-[contributors-shield]: https://img.shields.io/github/contributors/github_username/repo_name.svg?style=for-the-badge
-[contributors-url]: https://github.com/github_username/repo_name/graphs/contributors
-[forks-shield]: https://img.shields.io/github/forks/github_username/repo_name.svg?style=for-the-badge
-[forks-url]: https://github.com/github_username/repo_name/network/members
-[stars-shield]: https://img.shields.io/github/stars/github_username/repo_name.svg?style=for-the-badge
-[stars-url]: https://github.com/github_username/repo_name/stargazers
-[issues-shield]: https://img.shields.io/github/issues/github_username/repo_name.svg?style=for-the-badge
-[issues-url]: https://github.com/github_username/repo_name/issues
-[license-shield]: https://img.shields.io/github/license/github_username/repo_name.svg?style=for-the-badge
-[license-url]: https://github.com/github_username/repo_name/blob/master/LICENSE.txt
-[linkedin-shield]: https://img.shields.io/badge/-LinkedIn-black.svg?style=for-the-badge&logo=linkedin&colorB=555
-[linkedin-url]: https://linkedin.com/in/linkedin_username
-[product-screenshot]: images/screenshot.png
+1. Install and start MySQL and MongoDB.
+2. Create the database and a user, e.g.:
 
-[Express.js]: https://img.shields.io/badge/express.js-%23404d59.svg?style=for-the-badge&logo=express&logoColor=%2361DAFB
-[Express-url]: https://expressjs.com/
+   ```sql
+   CREATE DATABASE shopdb;
+   CREATE USER 'admin'@'localhost' IDENTIFIED BY 'letmein';
+   GRANT ALL PRIVILEGES ON shopdb.* TO 'admin'@'localhost';
+   FLUSH PRIVILEGES;
+   ```
 
+3. Install dependencies and configure the environment:
+
+   ```bash
+   npm install
+   cp .env.sample .env   # then fill in the values
+   ```
+
+4. Run the database migrations:
+
+   ```bash
+   npm run migrate:up
+   ```
+
+5. Start the server:
+
+   ```bash
+   npm run start:dev     # nodemon
+   # or: npm run start:prod
+   ```
+
+### Environment variables
+
+See `.env.sample`. MySQL: `MYSQL_DB_PORT`, `MYSQL_DB_HOST`, `MYSQL_RDS_DB_HOST`,
+`DB_USER`, `DB_PASSWORD`, `DB_NAME`, `DB_CONNECTION_LIMIT`; MongoDB: `MONGO_DB_PORT`,
+`MONGO_DB_HOST`; server: `SERVER_PORT`, `NODE_ENV`.
+
+## API overview
+
+The server mounts three routers in `src/app.js`:
+
+| Prefix | Router | Contents |
+|---|---|---|
+| `/v1` | `src/routes/auth.js` | authentication |
+| `/v1/admin` | `src/routes/admin/index.js` | users, roles, products, brands, catalogues, tags, orders, discounts; Swagger at `/v1/admin/api-docs` |
+| `/v1/web` | `src/routes/web/index.js` | products, cart, orders, payment, delivery info, user; Swagger at `/v1/web/api-docs` |
+
+`GET /` returns a small JSON index with the documentation links.
+
+Swagger path files live in `src/configs/Documentation/` and
+`src/configs/swagger/swagger-config.yaml`.
+
+## Project layout
+
+```
+server.js                     starts the HTTP server (default port 3000)
+src/
+  app.js                      Express app, CORS, routes, error handling
+  configs/                    MySQL, MongoDB, Cloudinary, Multer, CORS, Swagger
+  constants/                  shared constants and domains
+  controllers/                auth, user, role, product, brand, catalogue, tag,
+                              cart, order, discount, payment, upload, delivery info
+  core/                       response helpers (error/success)
+  databases/                  Sequelize + Mongoose init and migrations
+  helpers/                    shared helpers
+  middlewares/                auth, upload, credentials
+  models/                     Sequelize models (brand, cart, ..., discounts, orders)
+  routes/                     auth, admin/* and web/* routers
+  services/                   business logic per resource
+flask-api/                    small Python helper service
+```
+
+## License
+
+MIT
