@@ -1,7 +1,3 @@
-<p align="center">
-  <img src="assets/card.svg" alt="shop-api — E-commerce REST API" width="100%">
-</p>
-
 # shop-api
 
 Node.js/Express REST API for an e-commerce website: product catalog, carts, orders,
